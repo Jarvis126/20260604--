@@ -1,0 +1,11 @@
+.nuxt
+.output
+node_modules
+.pnpm-store
+dist
+.env
+.DS_Store
+*.log
+playwright-report
+test-results
+.data

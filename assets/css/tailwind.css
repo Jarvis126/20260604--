@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* DIN-style display numerals for stats / steps / KPIs */
+@font-face {
+  font-family: "D-DIN Exp";
+  src: url("/fonts/D-DINExp-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-num {
+  font-family: "D-DIN Exp", "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   Design tokens — Tencent Cloud style portal aesthetic
+   Royal-blue brand, indigo→blue gradient heroes, white product
+   cards, alternating light/white bands, restrained system pages.
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --background: 240 244 249;        /* #F0F4F9 canvas */
+  --surface-band: 247 250 255;      /* #F7FAFF alt section band */
+  --foreground: 29 33 41;           /* #1D2129 primary text */
+  --muted: 242 243 245;             /* #F2F3F5 */
+  --muted-foreground: 78 89 105;    /* #4E5969 secondary text */
+  --subtle-foreground: 134 144 156; /* #86909C tertiary text */
+  --border: 229 230 235;            /* #E5E6EB hairline */
+  --border-strong: 201 205 212;     /* #C9CDD4 */
+  --brand: 43 90 237;               /* #2B5AED royal blue */
+  --brand-hover: 30 64 196;         /* #1E40C4 */
+  --brand-foreground: 255 255 255;
+  --brand-soft: 238 243 255;        /* #EEF3FF */
+  --brand-soft-border: 209 224 255; /* #D1E0FF */
+  --brand-strong: 29 57 176;        /* #1D39B0 deep text on soft */
+  --accent: 124 92 224;             /* #7C5CE0 purple accent */
+  --panel: 255 255 255;
+  --panel-muted: 247 248 250;       /* #F7F8FA */
+  --surface-inset: 247 248 250;
+  --success: 0 158 56;              /* #009E38 */
+  --warning: 255 125 0;             /* #FF7D00 */
+  --danger: 245 63 63;              /* #F53F3F */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-in,
+  .float-soft {
+    animation: none;
+  }
+
+  .micro-transition {
+    transition: none;
+  }
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(80rem 40rem at 78% -12rem, rgba(43, 90, 237, 0.08), transparent 56%),
+    linear-gradient(180deg, #f6f9ff 0%, rgb(var(--background)) 20rem);
+  color: rgb(var(--foreground));
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+::selection {
+  background: rgba(43, 90, 237, 0.16);
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(rgba(29, 33, 41, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 33, 41, 0.018) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.reveal-in {
+  animation: reveal-in 260ms ease both;
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 2px;
+}
+
+.app-shell {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.app-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Layout helpers ------------------------------------------- */
+
+/* Break a child out of a centered container to span the viewport */
+.full-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* Re-constrain content inside a full-bleed band */
+.shell {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section-band {
+  background: rgb(var(--surface-band));
+}
+
+/* ---- Surfaces -------------------------------------------------- */
+
+.surface-panel {
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--panel));
+  box-shadow:
+    0 1px 2px rgba(29, 33, 41, 0.05),
+    0 10px 26px rgba(29, 33, 41, 0.035);
+}
+
+.surface-panel-muted {
+  border: 1px solid rgb(var(--brand-soft-border));
+  background: rgb(var(--brand-soft));
+}
+
+.surface-inset {
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface-inset));
+}
+
+.surface-hero {
+  border: 1px solid rgba(175, 195, 230, 0.74);
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgba(43, 90, 237, 0.10), transparent 62%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 249, 255, 0.94) 58%, rgba(232, 240, 255, 0.92) 100%),
+    rgb(var(--panel));
+  box-shadow:
+    0 1px 2px rgba(29, 33, 41, 0.05),
+    0 18px 44px rgba(43, 90, 237, 0.08);
+}
+
+.page-header-card {
+  isolation: isolate;
+}
+
+.page-header-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(43, 90, 237, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 90, 237, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
+}
+
+/* Deep blue gradient hero banner (Tencent Cloud style) */
+.hero-gradient {
+  position: relative;
+  color: #ffffff;
+  background:
+    radial-gradient(45% 60% at 88% 8%, rgba(255, 255, 255, 0.20), transparent 60%),
+    radial-gradient(55% 80% at 0% 100%, rgba(124, 130, 246, 0.45), transparent 60%),
+    linear-gradient(118deg, #16236f 0%, #233fc4 46%, #3461ec 78%, #4f7cf7 100%);
+  overflow: hidden;
+}
+
+.hero-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 60% at 78% 30%, rgba(255, 255, 255, 0.12), transparent 60%),
+    repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 26px);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+/* Solid brand feature panel */
+.surface-brand {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, #2b5aed 0%, #1e40c4 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(43, 90, 237, 0.26);
+}
+
+.surface-brand-inset {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+}
+
+/* Soft brand panel: light blue tint, dark content */
+.surface-brand-soft {
+  border: 1px solid rgb(var(--brand-soft-border));
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(43, 90, 237, 0.08), transparent 55%),
+    rgb(var(--brand-soft));
+  color: rgb(var(--foreground));
+}
+
+.surface-brand-soft-inset {
+  border: 1px solid rgb(var(--brand-soft-border));
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* Full-width gradient CTA band */
+.cta-band {
+  position: relative;
+  color: #ffffff;
+  background:
+    radial-gradient(60% 140% at 100% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+    linear-gradient(118deg, #1f3bc4 0%, #2b5aed 58%, #4f7cf7 100%);
+  overflow: hidden;
+}
+
+.cta-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 30px);
+  opacity: 0.6;
+}
+
+/* Product card with brand corner wash + hover lift */
+.product-card {
+  position: relative;
+  border: 1px solid rgb(var(--border));
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(43, 90, 237, 0.05), transparent 55%),
+    rgb(var(--panel));
+  box-shadow: 0 1px 2px rgba(29, 33, 41, 0.04);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(var(--brand-soft-border));
+  box-shadow: 0 16px 36px rgba(43, 90, 237, 0.14);
+}
+
+/* ---- Icon chip ------------------------------------------------- */
+.icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(43, 90, 237, 0.14), rgba(124, 92, 224, 0.14));
+  color: rgb(var(--brand));
+}
+
+/* ---- Text roles ------------------------------------------------ */
+
+.text-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--subtle-foreground));
+}
+
+.text-caption {
+  font-size: 13px;
+  color: rgb(var(--muted-foreground));
+}
+
+/* Centered portal section heading with highlighted keyword */
+.section-heading {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: rgb(var(--foreground));
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.section-heading .hl {
+  color: rgb(var(--brand));
+}
+
+/* ---- Table ----------------------------------------------------- */
+
+.table-shell {
+  overflow: hidden;
+  border: 1px solid rgb(var(--border));
+  border-radius: 8px;
+  background: rgb(var(--panel));
+}
+
+.table-shell table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-shell thead th {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgb(var(--border));
+  background: rgb(var(--panel-muted));
+  color: rgb(var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.table-shell tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgb(var(--border));
+  color: rgb(var(--foreground));
+  vertical-align: middle;
+}
+
+.table-shell tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.table-shell tbody tr:hover {
+  background: rgba(43, 90, 237, 0.035);
+}
+
+.table-shell tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.status-banner {
+  border: 1px solid rgb(var(--border));
+  border-radius: 8px;
+  background: rgb(var(--panel-muted));
+  padding: 12px 16px;
+}
+
+.micro-transition {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}

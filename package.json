@@ -1,0 +1,26 @@
+{
+  "name": "multi-brand-agent-mvp",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.5.1",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "nuxt": "latest",
+    "remixicon": "^4.9.1",
+    "shadcn-nuxt": "latest",
+    "vue": "latest"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@tailwindcss/vite": "latest",
+    "shadcn-vue": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  }
+}
