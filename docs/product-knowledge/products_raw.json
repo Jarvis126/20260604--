@@ -1,0 +1,368 @@
+{
+  "knowledge_base": "多品牌代理业务智能推荐系统 · 原始产品知识库",
+  "version": "0.1-draft",
+  "last_checked_at": "2026-06-04",
+  "source_note": "数据仅来源于各品牌官网首页/导航可见信息。价格多以折扣或『起价/低至』形式展示，未明确数值处记为 null。所有内容需产品/销售/运营二次确认。",
+  "currency_default": "CNY",
+  "brands": [
+    {
+      "brand": "光络云 GloryCloud",
+      "domain": "glorycloud.cn",
+      "source_url": "https://www.glorycloud.cn/",
+      "operator": "南京光年之内网络科技有限公司",
+      "language": "zh-CN",
+      "positioning": "国内外一站式代理IP与云服务平台（天启HTTP升级主站）",
+      "regions_scope": "海外 220+国家/地区；国内 300+城市",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["API提取", "白名单认证", "账密认证", "子账号(海外)"],
+      "trial_policy": "联系客户经理领取免费测试机会（无自助试用额度数值）",
+      "docs_url": "https://www.glorycloud.cn/ (技术文档: API文档及错误码/IP白名单/账密认证/海外子账号/查询接口/代码DEMO)",
+      "faq_url": "https://www.glorycloud.cn/ (帮助中心-常见问题)",
+      "contact": "客户经理 13260757327",
+      "compliance_note": "海外产品仅支持境外环境使用",
+      "product_lines": [
+        {
+          "line": "海外代理",
+          "products": [
+            {"product_name": "海外动态代理", "ip_type": "动态住宅/动态", "billing": "按流量", "price": null, "discount": "最低1.6折", "regions": "全球220+国家/地区，9000万+动态IP", "rotation": "轮换+粘性会话", "validity": "可自定义IP时效", "concurrency": null, "protocol": ["HTTP","HTTPS","SOCKS5"], "confidence": "high"},
+            {"product_name": "海外静态代理", "ip_type": "静态(住宅/数据中心)", "billing": "按IP", "price": null, "discount": "最低4.5折", "regions": "全球本土ISP/数据中心，50万+静态IP，城市级定位", "validity": "长期", "availability": "99.9%", "protocol": ["HTTP","HTTPS","SOCKS5"], "confidence": "high"}
+          ]
+        },
+        {
+          "line": "国内代理",
+          "products": [
+            {"product_name": "短效动态", "ip_type": "短效动态", "billing": "包时/包量", "price": null, "discount": "最低4.8折, 最高赠65%", "regions": "全国300+城市节点，亿级IP池", "validity": "短效(分钟级)", "confidence": "high"},
+            {"product_name": "长效动态", "ip_type": "长效动态", "billing": "包时/包量", "price": null, "discount": "最低3.3折, 最高赠130%", "regions": "覆盖全国，可指定省份提取", "validity": "长效", "confidence": "high"},
+            {"product_name": "固定长效", "ip_type": "固定长效", "billing": "按时长", "price": null, "discount": "最低5.8折", "regions": "全国", "features": "独享高带宽，可定制，BGP，24h监控", "availability": "≥99.2%", "validity": "单IP可用1个月以上", "confidence": "high"},
+            {"product_name": "隧道代理", "ip_type": "隧道", "billing": "按周期", "price": null, "discount": "最低7.5折", "regions": "全国300城节点", "rotation": "云端自动轮换", "confidence": "high"}
+          ]
+        },
+        {
+          "line": "跨境出海",
+          "products": [
+            {"product_name": "TikTok专线", "ip_type": "专线+原生住宅IP", "billing": null, "price": null, "discount": "最低6折", "regions": "全球", "use": "TikTok直播/运营高速线路", "confidence": "high"},
+            {"product_name": "跨境国际专线", "ip_type": "运营商专线", "billing": "定制", "price": null, "latency": "≤2ms", "availability": "99.9%", "confidence": "high"}
+          ]
+        },
+        {
+          "line": "智能采集",
+          "products": [
+            {"product_name": "SERP API", "ip_type": "API服务", "billing": "按成功结果数计费", "price": null, "throughput": "每秒100+次请求", "deploy": "支持私有化部署", "use": "Google等搜索结果抓取/SEO监控", "confidence": "high"},
+            {"product_name": "网页爬取", "ip_type": "采集服务", "billing": "定制", "price": null, "success_rate": "99.9%采集成功率", "limit": "单次提取上限200", "confidence": "high"}
+          ]
+        },
+        {
+          "line": "云服务",
+          "products": [
+            {"product_name": "云服务器", "ip_type": "云主机", "billing": null, "price": null, "features": "精选BGP线路，弹性扩容，内置IP按需购买", "confidence": "high"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["数据采集","AI大模型","价格监控","账号管理","舆情监测","广告验证","设备智联","SEO优化","市场研究","安全测试","品牌保护"]
+    },
+    {
+      "brand": "GloryCloud (Formerly GoProxy)",
+      "domain": "glorycloud.com",
+      "source_url": "https://www.glorycloud.com/",
+      "operator": "GloryCloud（与 glorycloud.cn 同品牌国际站）",
+      "language": "en",
+      "positioning": "One-stop infrastructure for data intelligence & web access",
+      "regions_scope": "195 countries",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["API"],
+      "trial_policy": null,
+      "success_rate": "99.96%",
+      "docs_url": "https://www.glorycloud.com/ (Help Center / Quick-Start Guide / API Document)",
+      "faq_url": "https://www.glorycloud.com/ (Help Center)",
+      "compliance_note": "Legitimate business use only",
+      "product_lines": [
+        {
+          "line": "Proxies",
+          "products": [
+            {"product_name": "Rotating Residential Proxies", "ip_type": "rotating residential", "billing": "per GB", "price": null, "price_note": "页面显示 'From /GB'，数值未捕获", "use": "web scraping / ad verification", "confidence": "medium"},
+            {"product_name": "Unlimited Residential Proxies", "ip_type": "residential (unlimited traffic)", "billing": "per Day", "price": null, "confidence": "medium"},
+            {"product_name": "Rotating Datacenter Proxies", "ip_type": "datacenter rotating", "billing": "per GB", "price": null, "confidence": "medium"},
+            {"product_name": "Rotating Mobile Proxies", "ip_type": "mobile", "billing": "per GB", "price": null, "success_rate": "99.96%", "confidence": "medium"},
+            {"product_name": "Static Residential Proxies", "ip_type": "static residential", "billing": "per IP", "price": null, "use": "social media account management", "confidence": "medium"},
+            {"product_name": "Static Datacenter Proxies", "ip_type": "static datacenter", "billing": "per IP", "price": null, "confidence": "medium"},
+            {"product_name": "Target Proxies", "ip_type": "static (target-tested)", "billing": "per IP", "price": null, "confidence": "medium"}
+          ]
+        },
+        {
+          "line": "Scraping",
+          "products": [
+            {"product_name": "SERP API", "ip_type": "API", "billing": "per K req", "price": null, "confidence": "medium"},
+            {"product_name": "Web Scraping API", "ip_type": "API", "billing": "per K records", "price": null, "confidence": "medium"},
+            {"product_name": "Custom Scraping Service", "ip_type": "service", "billing": "custom", "price": null, "confidence": "medium"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["Data Collection","AI Data Collection","Price Monitoring","Multi-Account Management","Brand Reputation Monitoring","Ads Verification","Market Research","SEO Optimization","Ecommerce"]
+    },
+    {
+      "brand": "神龙HTTP",
+      "domain": "h.shenlongip.com",
+      "source_url": "https://h.shenlongip.com/",
+      "operator": "南京小北信息科技有限公司",
+      "language": "zh-CN",
+      "positioning": "国内企业级HTTP/SOCKS5代理（国内+海外，海外接 LoongProxy/神龙海外）",
+      "regions_scope": "国内300+城市；海外9000万+(动态)",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["API提取", "账密认证", "白名单"],
+      "trial_policy": "注册免费试用 / 任选代理IP资源免费测试（额度数值未明示）",
+      "docs_url": "https://h.shenlongip.com/ (API接口文档/使用教程)",
+      "faq_url": "https://h.shenlongip.com/ (帮助中心-常见问题)",
+      "contact": "大客户经理 张经理 18751847847",
+      "product_lines": [
+        {
+          "line": "国内代理",
+          "products": [
+            {"product_name": "短效动态IP", "ip_type": "短效动态", "billing": "包量/包时", "price": "0.0023元/IP起", "discount": "最低4.5折; 包量加赠65%", "validity": "3/5/10/15/30分钟(可定制)", "regions": "全国300+城市，指定省份/城市/混播", "dedup": "每日去重500万", "concurrency": "支持高并发", "auth": ["账密","白名单"], "confidence": "high"},
+            {"product_name": "长效静态IP", "ip_type": "长效静态", "billing": "包量/包时", "price": "0.12元/IP起", "discount": "最低4折; 包量加赠125%", "validity": "1/4/8/12/24小时(可定制)", "regions": "全国，指定省份/城市/混播", "availability": "99.8%连接有效率", "latency": "平均0.03秒", "confidence": "high"},
+            {"product_name": "固定IP", "ip_type": "固定长效", "billing": "包时", "price": "30元/IP起", "discount": "最低6折", "validity": "7/30/60/90/365天", "availability": "99.83%", "bandwidth": "4M起(可配置)", "confidence": "high"},
+            {"product_name": "企业级定制池", "ip_type": "优质/企业/精选IP", "billing": "包量/包时(定制)", "price": null, "bandwidth": "单IP 4-20M(可配置)", "dup_rate": "资源重复率≤2%", "support": "技术团队现场支持/可视化监控", "confidence": "high"}
+          ]
+        },
+        {
+          "line": "海外代理",
+          "products": [
+            {"product_name": "海外动态代理", "ip_type": "动态住宅", "billing": "按流量", "price": null, "discount": "超低折扣", "regions": "9000万+海外动态住宅，日更千万级", "availability": "99.9%", "confidence": "medium"},
+            {"product_name": "海外静态代理(LoongProxy)", "ip_type": "静态住宅ISP", "billing": "按IP", "price": null, "cross_ref": "loongproxy.com", "confidence": "medium"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["数据抓取","媒体矩阵","广告验证","价格监控","市场调研","金融数据","SEO优化","网站测试"]
+    },
+    {
+      "brand": "天启HTTP / 天启IP",
+      "domain": "tianqiip.com",
+      "source_url": "https://www.tianqiip.com/",
+      "operator": "南京光年之内网络科技有限公司",
+      "language": "zh-CN",
+      "positioning": "企业级国内HTTP/SOCKS5动静态IP（已提示升级至光络云）",
+      "regions_scope": "全国200+城市",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["API提取", "终端IP授权", "账密授权"],
+      "trial_policy": "在线免费试用；注册免费领取5000IP",
+      "docs_url": "https://www.tianqiip.com/ (帮助中心-操作手册/产品介绍)",
+      "faq_url": "https://www.tianqiip.com/ (帮助中心-功能说明)",
+      "contact": "大客户经理 陈经理 13260802390",
+      "certifications": ["ISO9001", "ISO27001", "国家高新技术企业"],
+      "service_scale": "服务130000+企业客户",
+      "product_lines": [
+        {
+          "line": "套餐购买",
+          "products": [
+            {"product_name": "余额套餐", "ip_type": "短效动态", "billing": "余额(按量提取)", "price": "3-5分钟时效0.005-0.01元/IP；10-15分钟0.02-0.03元/IP", "discount": "加赠58%", "validity": "套餐有效期不限", "concurrency": "不限制", "multi_machine": "不限制", "protocol": ["HTTP","HTTPS","SOCKS"], "confidence": "high"},
+            {"product_name": "包时套餐(短效&长效)", "ip_type": "短效/长效动态", "billing": "包时", "price": null, "discount": "限时3.5折", "validity": "3-15分钟 / 1-24小时；套餐有效期7-365天", "api_rate": "API调用频率1秒", "concurrency": "不限制", "confidence": "high"},
+            {"product_name": "固定IP套餐", "ip_type": "固定IP", "billing": "时长", "price": null, "validity": "7/30/90/180/365天", "availability": "99.8%", "feature": "自定义城市，有效期内使用次数无限", "confidence": "high"},
+            {"product_name": "企业套餐", "ip_type": "企业纯净独享池", "billing": "定制", "price": "3-30分钟时效0.005元/IP起", "regions": "200+城市", "availability": "99.99%", "bandwidth": "独享8M起(按需定制)", "concurrency": "无限制", "confidence": "high"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["AI模型训练","市场调查","社交采集","品牌保护","SEO情报","价格监控"]
+    },
+    {
+      "brand": "IPIPGO",
+      "domain": "ipipgo.com",
+      "source_url": "https://www.ipipgo.com/",
+      "operator": "南京光年之内网络科技有限公司",
+      "language": "zh-CN",
+      "positioning": "海外IP代理（住宅/数据中心，动静态）服务商",
+      "regions_scope": "全球200+国家/地区，9000万+IP",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["API提取", "账密认证", "静态号段提取", "白名单"],
+      "terminals": ["Windows", "Android", "iOS", "Google浏览器插件"],
+      "trial_policy": "免费试用；动态住宅5折起购",
+      "docs_url": "https://www.ipipgo.com/ (帮助中心-API文档/功能介绍)",
+      "faq_url": "https://www.ipipgo.com/ (帮助中心-常见问题)",
+      "contact": "大客户经理 陈经理 13260802390 / QQ 3006006528",
+      "certifications": ["ISO9001","ISO27001","国家高新技术企业"],
+      "service_scale": "服务130000+企业客户",
+      "compliance_note": "所有类型IP仅支持在境外网络环境下使用",
+      "top_regions": {"德国":"1,262,134","意大利":"724,352","俄罗斯":"2,267,978","美国":"2,116,385","加拿大":"12,696,310","墨西哥":"15,562,185","日本":"1,154,625","泰国":"904,612","香港":"618,463"},
+      "product_lines": [
+        {
+          "line": "住宅代理",
+          "products": [
+            {"product_name": "动态住宅(标准)", "ip_type": "动态住宅", "billing": "流量计费", "price": "3.04元/G 月起", "discount": "1.6折(16%)", "regions": "200+国家/地区，9000万+", "concurrency": "无限并发", "bandwidth": "百兆带宽", "confidence": "high"},
+            {"product_name": "动态住宅(企业)", "ip_type": "动态住宅", "billing": "流量计费", "price": "4.97元/G 月起", "discount": "2.1折(21%)", "regions": "80W+美国真实住宅，全球可指定", "support": "1V1客户经理/技术支持", "confidence": "high"},
+            {"product_name": "长效动态ISP", "ip_type": "长效动态ISP", "billing": "流量计费", "price": "13元/G 月起", "discount": "5折(50%)", "feature": "全球地区轮换，IP长时效，时长可定制", "confidence": "high"},
+            {"product_name": "静态住宅", "ip_type": "静态住宅", "billing": "IP数量计费", "price": "17.91元/IP 月起", "discount": "4.5折", "feature": "静态独享专用资源池，高精准城市定位", "confidence": "high"},
+            {"product_name": "独享静态", "ip_type": "静态独享", "billing": "IP数量计费", "price": "117元/IP 月起", "discount": "6.5折", "feature": "100%独享，支持S5&VPS交付", "confidence": "high"},
+            {"product_name": "动态不限量", "ip_type": "动态住宅(不限量)", "billing": "带宽计费", "price": "1.27元/Mbps 天起", "discount": "9.3折", "feature": "无限流量额度，可定制高带宽，可指定地区", "confidence": "high"}
+          ]
+        },
+        {
+          "line": "数据中心",
+          "products": [
+            {"product_name": "动态数据中心(基础)", "ip_type": "动态数据中心", "billing": "流量计费", "price": "2.16元/G 月起", "discount": "1.8折", "latency": "平均<100ms", "validity": "IP时效1-600分钟", "regions": "美国实时在线3.5W+", "confidence": "high"},
+            {"product_name": "静态数据中心", "ip_type": "静态数据中心", "billing": "IP数量计费", "price": "35元/IP 月起", "discount": "5折", "feature": "200万+纯净池，IPv4&IPv6交付", "availability": "99.9%", "confidence": "high"}
+          ]
+        },
+        {
+          "line": "跨境出海",
+          "products": [
+            {"product_name": "TikTok专线", "ip_type": "专线+原生住宅", "billing": null, "price": null, "discount": "6折(60%)", "feature": "独享当地原生IP，三大运营商全球独享网络，多账号/团队协作", "confidence": "high"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["AI大模型","数据抓取","电子商务","社交媒体","账号管理","市场调研","广告验证","网站测试","SEO监测","网络安全","品牌保护","在线直播"]
+    },
+    {
+      "brand": "全民代理 / 全民HTTP",
+      "domain": "quanminip.com",
+      "source_url": "https://www.quanminip.com/",
+      "operator": "南京励征网络科技有限公司",
+      "language": "zh-CN",
+      "positioning": "国内9000万高品质网络代理（企业级数据采集）",
+      "regions_scope": "全国200+城市(长效静态称400+城市)，9000万纯净IP",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["账密认证", "隧道", "API提取", "白名单"],
+      "trial_policy": "免费试用；注册免费领取新人福利套餐",
+      "docs_url": "https://www.quanminip.com/ (帮助文档-官网教程/产品介绍)",
+      "faq_url": "https://www.quanminip.com/ (帮助文档-常见问题)",
+      "contact": "大客户经理 张经理 13260802390",
+      "metrics": {"城市":"200+","IP":"9000万+","响应":"30ms","可用率":"99.99%"},
+      "product_lines": [
+        {
+          "line": "代理产品",
+          "products": [
+            {"product_name": "长效静态", "ip_type": "长效静态", "billing": null, "price": null, "regions": "全国400+城市静态线路", "feature": "资源纯净，超高带宽，稳定不掉线", "confidence": "high"},
+            {"product_name": "不限量代理", "ip_type": "动态(不限量)", "billing": null, "price": null, "feature": "自定义提取参数，每日提取IP无上限", "confidence": "high"},
+            {"product_name": "隧道代理", "ip_type": "隧道", "billing": null, "price": null, "rotation": "系统自动轮换", "confidence": "high"},
+            {"product_name": "独享资源池", "ip_type": "独享", "billing": null, "price": null, "feature": "无需共享IP，自定义拨号参数", "confidence": "high"},
+            {"product_name": "移动网络套餐", "ip_type": "移动3G/4G/5G/LTE", "billing": null, "price": null, "feature": "真实用户属性，精准定位城市，可定制", "confidence": "high"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["AI数据抓取","市场调研","价格监控","SEO优化","商标保护","广告验证"]
+    },
+    {
+      "brand": "神龙海外代理 (ShenlongProxy)",
+      "domain": "shenlongproxy.com",
+      "source_url": "https://www.shenlongproxy.com/",
+      "operator": "南京小北信息科技有限公司",
+      "language": "zh-CN",
+      "positioning": "全球动态住宅国外IP代理（数据采集/AI训练专用）",
+      "regions_scope": "200+国家，9000万+，每日新增296,745",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["API提取", "账密认证", "白名单"],
+      "trial_policy": "免费试用1G流量；全球9000万+免费测试，先测后买",
+      "docs_url": "https://www.shenlongproxy.com/ (开发指南/开发文档/代码Demo/错误码)",
+      "faq_url": "https://www.shenlongproxy.com/ (帮助中心-常见问题)",
+      "contact": "陆经理 15295583541 / QQ 3553467078",
+      "compliance_note": "仅支持境外环境使用，中国大陆无法使用，不提供翻墙",
+      "product_lines": [
+        {
+          "line": "套餐购买",
+          "products": [
+            {"product_name": "动态数据中心(经济型)", "ip_type": "动态数据中心", "billing": "流量计费", "price": null, "price_note": "页面显示『低至￥0起』占位，未明确数值", "discount": "4.5折", "validity": "IP时效≤10天", "concurrency": "无限并发", "success_rate": "99%", "bandwidth": "100M+", "regions": "美国32000+/英国5000+在线", "confidence": "high"},
+            {"product_name": "动态住宅(全面型)", "ip_type": "动态住宅", "billing": "流量计费", "price": null, "discount": "2.2折", "regions": "240+国家，千万IP池", "availability": "99.99%", "validity": "IP时效1-120分钟", "concurrency": "无限并发&不限带宽", "confidence": "high"},
+            {"product_name": "动态住宅(企业型)", "ip_type": "动态住宅", "billing": "流量计费", "price": null, "discount": "1.4折", "dedup": "企业资源池330万+IP日去重", "success_rate": "99.9%延迟成功率", "protocol": ["HTTP","HTTPS","SOCKS"], "confidence": "high"},
+            {"product_name": "动态不限量", "ip_type": "动态住宅(不限量)", "billing": "带宽计费", "price": null, "feature": "不限流量，全天高效，高并发/高消耗", "confidence": "high"},
+            {"product_name": "动态住宅(长效ISP)", "ip_type": "长效ISP", "billing": "时效计费", "price": null, "feature": "基于家庭NAS设备的长效住宅IP", "confidence": "high"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["数据采集","搜索优化","电子商务","网络安全","品牌保护","市场调研"]
+    },
+    {
+      "brand": "LoongProxy",
+      "domain": "loongproxy.com",
+      "source_url": "https://www.loongproxy.com/",
+      "operator": "南京小北信息科技有限公司",
+      "language": "zh-CN",
+      "positioning": "海外静态住宅ISP代理服务商（神龙海外静态住宅）",
+      "regions_scope": "100+地区，50万+静态IP",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["API接口", "账密认证(推断)"],
+      "terminals": ["Windows", "Android", "iOS(敬请期待)"],
+      "trial_policy": "FAQ含『LoongProxy是否支持免费测试』(具体政策未在首页明示)；立即注册",
+      "docs_url": "https://www.loongproxy.com/ (帮助中心-使用教程/功能介绍)",
+      "faq_url": "https://www.loongproxy.com/ (帮助中心-常见问题)",
+      "contact": "陆经理 15295583541 / QQ 3553467078",
+      "compliance_note": "仅适用于中国大陆以外地区，大陆网络无法直接使用",
+      "metrics": {"成功率":"99.8%","响应":"≤0.3S","稳定运行":"99.83%"},
+      "top_regions": {"英国":"4,246,973","德国":"3,594,264","印度":"1,025,563","日本":"2,257,728","法国":"3,952,219","美国":"9,721,481"},
+      "product_lines": [
+        {
+          "line": "静态定价",
+          "products": [
+            {"product_name": "优质静态ISP", "ip_type": "静态住宅ISP", "grade": "S+", "billing": "按IP(推断)", "price": null, "feature": "本土运营商资源，ISP，精准城市定位，超高匿名", "protocol": ["HTTP","HTTPS","SOCKS5"], "confidence": "high"},
+            {"product_name": "静态ISP", "ip_type": "静态住宅ISP", "grade": "S", "billing": "按IP(推断)", "price": null, "feature": "本土运营商资源，Business类型，城市定位，高匿名", "confidence": "high"},
+            {"product_name": "数据中心", "ip_type": "静态数据中心", "grade": "S", "billing": "按IP(推断)", "price": null, "feature": "全球核心节点机房，100M+带宽，高性能", "confidence": "high"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["跨境电商","在线营销","社交媒体管理与运营","数据采集","SEO优化","网络安全测试","TikTok运营"]
+    },
+    {
+      "brand": "神龙IP",
+      "domain": "shenlongip.com",
+      "source_url": "https://www.shenlongip.com/",
+      "operator": "南京小北信息科技有限公司",
+      "language": "zh-CN",
+      "positioning": "国内IP切换/网络加速软件（手机电脑自动换IP，偏个人/运营换IP，非纯采集代理）",
+      "regions_scope": "国内200+城市，1000万+IP",
+      "protocols": ["IKEv2", "PPTP", "L2TP", "SSTP", "SOCKS5", "HTTP(代理产品)"],
+      "access_methods": ["客户端(Windows/Android/模拟器)", "代理直连(HTTP/SOCKS5)"],
+      "trial_policy": "免费试用",
+      "docs_url": "https://www.shenlongip.com/ (帮助中心-使用教程)",
+      "faq_url": "https://www.shenlongip.com/ (帮助中心-常见问题)",
+      "contact": "刘经理 13260757316",
+      "metrics": {"城市":"200+","IP":"1000万+","响应":"30ms","成功率":"99.9%"},
+      "note": "本品定位偏『换IP软件/网络加速』，协议以VPN类(IKEv2/PPTP/L2TP/SSTP)为主，与采集型HTTP代理差异较大，推荐系统中需单独标注品类",
+      "product_lines": [
+        {
+          "line": "IP产品(客户端)",
+          "products": [
+            {"product_name": "动态高级套餐", "ip_type": "动态短时效", "billing": "时长", "price": "7天¥36 / 30天¥90 / 90天¥243 / 180天¥486 / 365天¥900", "discount": "限时9折", "bandwidth": "6M", "daily_ip": "每日200万IP", "confidence": "high"},
+            {"product_name": "动态独享套餐", "ip_type": "动态短时效(独享)", "billing": "时长", "price": "7天¥54 / 30天¥144 / 90天¥360 / 180天¥702 / 365天¥1350", "discount": "限时9折", "bandwidth": "10M", "confidence": "high"},
+            {"product_name": "静态高级套餐", "ip_type": "静态长期固定", "billing": "时长", "price": "7天¥21 / 30天¥40 / 90天¥110 / 180天¥210 / 365天¥400", "discount": "限时5折", "feature": "自选城市", "confidence": "high"}
+          ]
+        },
+        {
+          "line": "代理产品",
+          "products": [
+            {"product_name": "固定长效套餐", "ip_type": "固定长效静态", "billing": null, "price": null, "protocol": ["HTTP","SOCKS5"], "feature": "长期固定，自选城市", "confidence": "high"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["营销优化","数据采集","性能测试","游戏试玩","自媒体运营","电子商务"]
+    },
+    {
+      "brand": "OkeyProxy",
+      "domain": "okeyproxy.com",
+      "source_url": "https://www.okeyproxy.com/en",
+      "operator": "OkeyProxy（独立英文站）",
+      "language": "en",
+      "positioning": "Premium anonymous proxy solutions (residential/datacenter/mobile)",
+      "regions_scope": "150M+ IPs, 200+ regions",
+      "protocols": ["HTTP", "HTTPS", "SOCKS5"],
+      "access_methods": ["username:password 认证", "API"],
+      "terminals": ["Windows", "Android", "Google", "iOS"],
+      "trial_policy": "1GB 或 5 IPs 免费试用(新用户，可能无需信用卡)",
+      "docs_url": "https://www.okeyproxy.com/en (Quick-Start Guide / API Document)",
+      "faq_url": "https://www.okeyproxy.com/en (FAQs)",
+      "payment": ["Visa/MasterCard/AMEX/UnionPay", "PayPal/Alipay HK", "Bitcoin/USDT"],
+      "top_regions": {"US":"3,681,733","UK":"3,026,734","India":"1,750,882","Russia":"1,011,859","Indonesia":"896,370","Japan":"1,051,522"},
+      "product_lines": [
+        {
+          "line": "Proxies",
+          "products": [
+            {"product_name": "Rotating Residential Proxies", "ip_type": "rotating residential", "billing": "per GB", "price": "From $0.64/GB", "currency": "USD", "use": "web scraping/automation，降低CAPTCHA", "confidence": "high"},
+            {"product_name": "Static Residential Proxies", "ip_type": "static residential", "billing": "per IP", "price": "From $2/IP", "currency": "USD", "use": "social/account management，IP from US/UK/Asia", "confidence": "high"},
+            {"product_name": "Datacenter Proxies", "ip_type": "datacenter", "billing": "per IP", "price": "From $1.6/IP", "currency": "USD", "use": "high-volume tasks", "confidence": "high"},
+            {"product_name": "Unlimited Rotating Residential Proxies", "ip_type": "residential(unlimited)", "billing": null, "price": null, "confidence": "medium"},
+            {"product_name": "Premium Rotating Residential Proxies", "ip_type": "residential premium", "billing": null, "price": null, "feature": "long sessions, max success", "confidence": "medium"},
+            {"product_name": "Static ISP Residential Proxies", "ip_type": "static ISP", "billing": null, "price": null, "feature": "unlimited traffic", "confidence": "medium"},
+            {"product_name": "Rotating Datacenter Proxies", "ip_type": "datacenter rotating", "billing": null, "price": null, "confidence": "medium"},
+            {"product_name": "Rotating Mobile Proxies", "ip_type": "mobile", "billing": null, "price": null, "confidence": "medium"}
+          ]
+        }
+      ],
+      "scenarios_declared": ["Web Scraping","E-commerce","Social Media","SEO","Ad Verification","Online Product Sniping","Market Research"]
+    }
+  ]
+}

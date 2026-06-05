@@ -33,20 +33,24 @@ const completeTiktokSelection = async (page: Page) => {
   await answerQuestion(page, '跨境电商 / TikTok / 账号运营')
   await answerQuestion(page, '东南亚')
   await answerQuestion(page, '稳定性优先')
+  await answerQuestion(page, '长期固定同一 IP，账号稳定优先')
   await answerQuestion(page, '指纹浏览器')
   await answerQuestion(page, '会基础配置')
   await answerQuestion(page, '批量使用')
   await answerQuestion(page, '稳定优先，可接受较高预算')
+  await answerQuestion(page, '还没试过')
 }
 
 const completeCrawlerSelection = async (page: Page) => {
   await answerQuestion(page, '爬虫 / 数据采集')
   await answerQuestion(page, '海外')
   await answerQuestion(page, '高并发')
+  await answerQuestion(page, '自动轮换大量 IP，采集成功率优先')
   await answerQuestion(page, 'API 提取')
   await answerQuestion(page, '会 API 接入')
   await answerQuestion(page, '企业级使用')
   await answerQuestion(page, '企业定制')
+  await answerQuestion(page, 'API 接不通')
 }
 
 test.describe('MVP core route accessibility', () => {
@@ -91,8 +95,8 @@ test.describe('MVP clickable user paths', () => {
 
     await expect(page).toHaveURL(/\/result$/)
     await expect(page.getByRole('heading', { name: '你的推荐方案' })).toBeVisible()
-    await expect(page.getByTestId('result-primary-plan')).toHaveText('海外静态住宅代理')
-    await expect(page.getByTestId('result-alternative-plan')).toHaveText('长效住宅代理')
+    await expect(page.getByTestId('result-primary-plan')).toHaveText('TikTok 专线 / 独享静态')
+    await expect(page.getByTestId('result-alternative-plan')).toHaveText('优质静态 ISP')
   })
 
   test('path 3: different answers generate a crawler recommendation', async ({ page }) => {
@@ -100,8 +104,8 @@ test.describe('MVP clickable user paths', () => {
     await completeCrawlerSelection(page)
 
     await expect(page).toHaveURL(/\/result$/)
-    await expect(page.getByTestId('result-primary-plan')).toHaveText('动态住宅代理')
-    await expect(page.getByTestId('result-alternative-plan')).toHaveText('隧道代理')
+    await expect(page.getByTestId('result-primary-plan')).toHaveText('海外动态住宅代理')
+    await expect(page.getByTestId('result-alternative-plan')).toHaveText('国内短效动态')
   })
 
   test('path 4: empty lead form shows validation errors', async ({ page }) => {
@@ -133,7 +137,7 @@ test.describe('MVP clickable user paths', () => {
     await page.goto('/sales/leads')
     const firstRow = page.getByTestId('sales-lead-row').first()
     await expect(firstRow).toContainText('张测试')
-    await expect(firstRow).toContainText('海外静态住宅代理')
+    await expect(firstRow).toContainText('TikTok 专线 / 独享静态')
     await firstRow.getByRole('button', { name: '查看详情' }).click()
 
     // 详情在右侧抽屉内打开，列表页 URL 不变
@@ -144,7 +148,7 @@ test.describe('MVP clickable user paths', () => {
     await expect(drawer.getByText('客户需求摘要')).toBeVisible()
     await expect(drawer.getByRole('heading', { name: '推荐方案' })).toBeVisible()
     await expect(drawer.getByRole('heading', { name: '微信销售话术' })).toBeVisible()
-    await expect(drawer.getByText('首选：海外静态住宅代理')).toBeVisible()
+    await expect(drawer.getByText('首选：TikTok 专线 / 独享静态')).toBeVisible()
 
     // 关闭抽屉后仍停留在线索列表
     await page.getByTestId('sales-drawer-close').click()

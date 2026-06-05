@@ -21,7 +21,7 @@ const show = computed(() => role.value === 'super')
         v-if="show"
         :key="ctx.label"
         data-testid="role-context-banner"
-        class="fixed left-1/2 top-3 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-2.5 rounded-full border border-[rgb(var(--brand-soft-border))] bg-white/95 px-4 py-2 shadow-lg backdrop-blur"
+        class="fixed bottom-5 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-2.5 rounded-full border border-[rgb(var(--brand-soft-border))] bg-white/95 px-4 py-2 shadow-lg backdrop-blur"
       >
         <span class="flex items-center gap-1.5 text-[12px] font-bold text-[rgb(var(--brand))]">
           <i class="ri-shield-star-line text-sm" />
@@ -51,6 +51,6 @@ const show = computed(() => role.value === 'super')
 .ctx-pop-enter-from,
 .ctx-pop-leave-to {
   opacity: 0;
-  transform: translate(-50%, -14px) scale(0.96);
+  transform: translate(-50%, 14px) scale(0.96);
 }
 </style>

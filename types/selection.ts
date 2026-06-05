@@ -20,10 +20,12 @@ export interface SelectionAnswers {
   scenario?: string
   region?: string
   priority?: string
+  ipUsage?: string
   accessMethod?: string
   technicalAbility?: string
   usageScale?: string
   budgetPreference?: string
+  trialExperience?: string
 }
 
 export interface SelectionSession {

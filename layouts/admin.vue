@@ -19,10 +19,12 @@ const clock = computed(() =>
     <header class="sticky top-0 z-30 border-b border-white/10 bg-[#070b18]/85 backdrop-blur-md">
       <div class="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-6 py-3">
         <div class="flex items-center gap-3">
-          <span class="flex size-9 items-center justify-center rounded-lg bg-[rgb(var(--brand))] text-[11px] font-black text-white">MVP</span>
+          <span class="flex items-center rounded-lg bg-white px-2.5 py-1.5">
+            <img src="/agentpilot-logo.png" alt="AgentPilot" class="h-5 w-auto" width="240" height="68">
+          </span>
           <div class="leading-tight">
             <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-sky-300/80">Leadership Cockpit</p>
-            <p class="text-sm font-bold text-white">多品牌代理 · 领导决策大屏</p>
+            <p class="text-sm font-bold text-white">领导决策大屏</p>
           </div>
         </div>
         <div class="flex items-center gap-4">

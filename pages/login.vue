@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { roleHome } from '~/types/role'
 
+useSeoMeta({ title: '内部账号登录', robots: 'noindex, nofollow' })
+
 const route = useRoute()
 const { login } = useRole()
 

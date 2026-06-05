@@ -1,5 +1,5 @@
 import type { ApiSuccessResponse } from '~/types/api'
-import type { Lead, LeadStatus } from '~/types/lead'
+import type { FollowUpStatus, Lead, LeadStatus, RecommendationFeedback } from '~/types/lead'
 import type { SalesFeedback, SalesFeedbackInput } from '~/types/feedback'
 import type { RecommendationResult } from '~/types/recommendation'
 import type { SelectionAnswers } from '~/types/selection'
@@ -63,7 +63,7 @@ export const useLeadStore = () => {
     return res.data
   }
 
-  const updateLead = async (id: string, patch: { status?: LeadStatus; assignedTo?: string }) => {
+  const updateLead = async (id: string, patch: { status?: LeadStatus; assignedTo?: string; recommendationFeedback?: RecommendationFeedback; followUpStatus?: FollowUpStatus }) => {
     const res = await $fetch<ApiSuccessResponse<Lead>>(`/api/leads/${id}`, {
       method: 'PATCH',
       body: patch,

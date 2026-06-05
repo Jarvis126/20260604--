@@ -130,6 +130,11 @@ body {
   z-index: 1;
 }
 
+/* 顶栏必须盖过页面内容，否则其下拉菜单会被 Hero 等内容遮挡（.app-shell > * 把层级压到 1） */
+.app-shell > header {
+  z-index: 50;
+}
+
 /* ---- Layout helpers ------------------------------------------- */
 
 /* Break a child out of a centered container to span the viewport */
@@ -383,4 +388,24 @@ body {
     color 180ms ease,
     transform 180ms ease,
     opacity 180ms ease;
+}
+
+/* ---- Scroll reveal (v-reveal directive) ----------------------- */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms cubic-bezier(0.21, 0.6, 0.35, 1), transform 620ms cubic-bezier(0.21, 0.6, 0.35, 1);
+  will-change: opacity, transform;
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

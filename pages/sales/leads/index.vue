@@ -1,8 +1,21 @@
 <script setup lang="ts">
 import { mockSalesPlans } from '~/data/mock-leads'
-import { salesFeedbackOptions } from '~/data/prototype-content'
+import {
+  followUpStatusOptions,
+  followUpStatusTone,
+  recommendationFeedbackOptions,
+  recommendationFeedbackToTag,
+  recommendationFeedbackTone,
+} from '~/data/sales-feedback'
 
-import { leadStatusLabels } from '~/types/lead'
+import type { FollowUpStatus, RecommendationFeedback } from '~/types/lead'
+import {
+  followUpStatusLabels,
+  leadStatusLabels,
+  recommendationFeedbackLabels,
+} from '~/types/lead'
+
+useSeoMeta({ title: '销售线索工作台', robots: 'noindex, nofollow' })
 
 const { allLeads, realLeadStats, getLeadById, submitFeedback, updateLead } = useLeadStore()
 const { getOptionLabel } = useSelectionFlow()
@@ -24,10 +37,12 @@ const activeId = ref<string | null>(null)
 const activeLead = computed(() => (activeId.value ? getLeadById(activeId.value) : undefined))
 const fallbackSalesPlan = computed(() => mockSalesPlans.find((item) => item.leadId === activeId.value) ?? mockSalesPlans[0])
 const scriptCopied = ref(false)
-const activeFeedback = ref('')
 const feedbackNote = ref('')
 const feedbackSaving = ref(false)
 const feedbackSaved = ref(false)
+// 推荐反馈 / 跟进状态（两条独立轴）
+const activeRecFeedback = ref<RecommendationFeedback | ''>('')
+const activeFollowUp = ref<FollowUpStatus | ''>('')
 
 const customerSummary = computed<Array<[string, string]>>(() => {
   const lead = activeLead.value
@@ -75,9 +90,11 @@ const recommendationView = computed(() => {
 const openLead = (id: string) => {
   activeId.value = id
   scriptCopied.value = false
-  activeFeedback.value = ''
   feedbackNote.value = ''
   feedbackSaved.value = false
+  const lead = getLeadById(id)
+  activeRecFeedback.value = lead?.recommendationFeedback ?? ''
+  activeFollowUp.value = lead?.followUpStatus ?? ''
   track('sales_view', { page: '/sales/leads', leadId: id })
 }
 
@@ -96,21 +113,37 @@ const copyScript = async () => {
   if (activeId.value) track('script_copy', { page: '/sales/leads', leadId: activeId.value })
 }
 
-const selectFeedback = (tag: string) => {
-  activeFeedback.value = tag
+// 推荐反馈：点击即持久化到线索，并喂给看板「推荐准确率」
+const selectRecFeedback = async (value: RecommendationFeedback) => {
+  if (!activeLead.value) return
+  activeRecFeedback.value = value
   feedbackSaved.value = false
+  await updateLead(activeLead.value.id, { recommendationFeedback: value })
+  await submitFeedback(activeLead.value.id, {
+    tag: recommendationFeedbackToTag[value],
+    note: feedbackNote.value.trim(),
+    usedScript: scriptCopied.value,
+  })
+  track('sales_feedback', { page: '/sales/leads', leadId: activeLead.value.id, meta: { feedback: value } })
 }
 
-const saveFeedback = async () => {
-  if (!activeLead.value || !activeFeedback.value) return
+// 跟进状态：点击即持久化（自动映射到 LeadStatus，保持大屏预警一致）
+const selectFollowUp = async (value: FollowUpStatus) => {
+  if (!activeLead.value) return
+  activeFollowUp.value = value
+  await updateLead(activeLead.value.id, { followUpStatus: value })
+  track('sales_followup', { page: '/sales/leads', leadId: activeLead.value.id, meta: { status: value } })
+}
+
+const saveFeedbackNote = async () => {
+  if (!activeLead.value || !activeRecFeedback.value) return
   feedbackSaving.value = true
   try {
     await submitFeedback(activeLead.value.id, {
-      tag: activeFeedback.value,
+      tag: recommendationFeedbackToTag[activeRecFeedback.value],
       note: feedbackNote.value.trim(),
       usedScript: scriptCopied.value,
     })
-    track('sales_feedback', { page: '/sales/leads', leadId: activeLead.value.id, meta: { tag: activeFeedback.value } })
     feedbackSaved.value = true
   }
   finally {
@@ -180,6 +213,7 @@ onBeforeUnmount(() => {
             <th>地区</th>
             <th>推荐产品</th>
             <th>意向等级</th>
+            <th>反馈 / 跟进</th>
             <th>提交时间</th>
             <th>操作</th>
           </tr>
@@ -196,6 +230,13 @@ onBeforeUnmount(() => {
             <td>{{ lead.region }}</td>
             <td class="font-medium text-slate-800">{{ lead.recommendedProduct }}</td>
             <td><UiBadge :tone="levelTone[lead.leadLevel]">{{ levelLabel[lead.leadLevel] }}</UiBadge></td>
+            <td>
+              <div class="flex flex-wrap gap-1.5">
+                <UiBadge v-if="lead.recommendationFeedback" :tone="recommendationFeedbackTone[lead.recommendationFeedback]">{{ recommendationFeedbackLabels[lead.recommendationFeedback] }}</UiBadge>
+                <UiBadge v-if="lead.followUpStatus" :tone="followUpStatusTone[lead.followUpStatus]">{{ followUpStatusLabels[lead.followUpStatus] }}</UiBadge>
+                <span v-if="!lead.recommendationFeedback && !lead.followUpStatus" class="text-caption text-slate-400">待跟进</span>
+              </div>
+            </td>
             <td>{{ lead.createdAt.slice(0, 10) }}</td>
             <td>
               <button
@@ -308,41 +349,60 @@ onBeforeUnmount(() => {
               </ul>
             </section>
 
-            <!-- 8 feedback -->
+            <!-- 8 feedback：推荐反馈 + 跟进状态（两条独立轴，点击即保存） -->
             <section class="surface-panel rounded-xl p-5">
               <div class="flex items-center justify-between">
-                <h3 class="font-bold text-slate-900">销售反馈</h3>
+                <h3 class="font-bold text-slate-900">推荐反馈</h3>
                 <span v-if="activeLead.status" class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-500">
                   状态：{{ leadStatusLabels[activeLead.status] }}
                 </span>
               </div>
+              <p class="mt-1 text-[12px] text-slate-500">销售反馈推荐是否准确，用于下一阶段规则优化。</p>
               <div class="mt-3 flex flex-wrap gap-2">
                 <button
-                  v-for="item in salesFeedbackOptions"
-                  :key="item"
+                  v-for="item in recommendationFeedbackOptions"
+                  :key="item.value"
                   type="button"
                   data-testid="sales-feedback-option"
                   class="micro-transition rounded-md border px-3.5 py-2 text-sm font-semibold"
-                  :class="activeFeedback === item
+                  :class="activeRecFeedback === item.value
                     ? 'border-[rgb(var(--brand))] bg-[rgb(var(--brand-soft))] text-[rgb(var(--brand-strong))]'
                     : 'border-[rgb(var(--border-strong))] bg-white text-slate-800 hover:border-[rgb(var(--brand))] hover:text-[rgb(var(--brand))]'"
-                  @click="selectFeedback(item)"
+                  @click="selectRecFeedback(item.value)"
                 >
-                  {{ item }}
+                  {{ item.label }}
                 </button>
               </div>
+
+              <h3 class="mt-5 font-bold text-slate-900">跟进状态</h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button
+                  v-for="item in followUpStatusOptions"
+                  :key="item.value"
+                  type="button"
+                  data-testid="sales-followup-option"
+                  class="micro-transition rounded-md border px-3.5 py-2 text-sm font-semibold"
+                  :class="activeFollowUp === item.value
+                    ? 'border-[rgb(var(--brand))] bg-[rgb(var(--brand-soft))] text-[rgb(var(--brand-strong))]'
+                    : 'border-[rgb(var(--border-strong))] bg-white text-slate-800 hover:border-[rgb(var(--brand))] hover:text-[rgb(var(--brand))]'"
+                  @click="selectFollowUp(item.value)"
+                >
+                  {{ item.label }}
+                </button>
+              </div>
+
               <textarea
                 v-model="feedbackNote"
                 class="micro-transition mt-4 min-h-24 w-full rounded-lg border border-slate-300 bg-white p-3.5 text-sm text-slate-900 outline-none focus:border-[rgb(var(--brand))] focus:ring-2 focus:ring-[rgb(var(--brand))]/15"
                 placeholder="销售备注（提交后保存到服务端）"
               />
               <div class="mt-3 flex flex-wrap items-center gap-3">
-                <UiButton size="sm" data-testid="sales-feedback-save" :disabled="!activeFeedback || feedbackSaving" @click="saveFeedback">
-                  {{ feedbackSaving ? '保存中...' : '保存反馈' }}
+                <UiButton size="sm" data-testid="sales-feedback-save" :disabled="!activeRecFeedback || feedbackSaving" @click="saveFeedbackNote">
+                  {{ feedbackSaving ? '保存中...' : '保存备注' }}
                 </UiButton>
                 <UiButton size="sm" variant="outline" @click="claimLead">认领线索</UiButton>
                 <span v-if="feedbackSaved" data-testid="sales-feedback-saved" class="text-[13px] font-semibold text-[rgb(var(--success))]">
-                  <i class="ri-check-line" /> 反馈已保存
+                  <i class="ri-check-line" /> 已保存
                 </span>
               </div>
             </section>

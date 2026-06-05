@@ -37,8 +37,22 @@ export const selectionQuestions: SelectionQuestion[] = [
     })),
   },
   {
-    id: 'accessMethod',
+    id: 'ipUsage',
     order: 4,
+    title: '你更需要哪种 IP 使用方式？',
+    description: '这一题直接决定推荐静态、动态、长效还是专线。',
+    type: 'single',
+    required: true,
+    options: [
+      { label: '长期固定同一 IP，账号稳定优先', value: 'fixed' },
+      { label: '自动轮换大量 IP，采集成功率优先', value: 'rotate' },
+      { label: '指定国家 / 城市，地区精准优先', value: 'geo' },
+      { label: '不确定，需要销售协助判断', value: 'unsure' },
+    ],
+  },
+  {
+    id: 'accessMethod',
+    order: 5,
     title: '你希望如何接入？',
     type: 'single',
     required: true,
@@ -49,7 +63,7 @@ export const selectionQuestions: SelectionQuestion[] = [
   },
   {
     id: 'technicalAbility',
-    order: 5,
+    order: 6,
     title: '你的技术能力如何？',
     type: 'single',
     required: true,
@@ -57,7 +71,7 @@ export const selectionQuestions: SelectionQuestion[] = [
   },
   {
     id: 'usageScale',
-    order: 6,
+    order: 7,
     title: '你的使用规模？',
     type: 'single',
     required: true,
@@ -65,7 +79,7 @@ export const selectionQuestions: SelectionQuestion[] = [
   },
   {
     id: 'budgetPreference',
-    order: 7,
+    order: 8,
     title: '你的预算倾向？',
     type: 'single',
     required: true,
@@ -73,5 +87,22 @@ export const selectionQuestions: SelectionQuestion[] = [
       label,
       value: label,
     })),
+  },
+  {
+    id: 'trialExperience',
+    order: 9,
+    title: '你之前遇到过哪些问题？',
+    description: '帮助销售提前判断试用风险，并带出对应诊断与话术。',
+    type: 'single',
+    required: true,
+    options: [
+      'API 接不通',
+      '白名单不生效',
+      '账密认证失败',
+      '地区不匹配',
+      '延迟太高 / 连接超时',
+      '账号不稳定 / 被关联',
+      '还没试过',
+    ].map((label) => ({ label, value: label })),
   },
 ]

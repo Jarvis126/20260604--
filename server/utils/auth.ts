@@ -13,7 +13,7 @@ export const presetAccounts: Account[] = [
   { username: 'demo01', password: 'demo01', role: 'super', name: '全局演示账号' },
   { username: 'sales01', password: 'sales01', role: 'sales', name: '销售 · 李娜' },
   { username: 'sales02', password: 'sales02', role: 'sales', name: '销售 · 王强' },
-  { username: 'admin01', password: 'admin01', role: 'manager', name: '管理者 · 张总' },
+  { username: 'admin01', password: 'admin01', role: 'manager', name: '管理者' },
 ]
 
 const COOKIE = 'mb_session'

@@ -1,9 +1,19 @@
 import { COLLECTION, getDoc, ok, setDoc } from '~/server/utils/store'
-import type { Lead, LeadStatus } from '~/types/lead'
+import type { FollowUpStatus, Lead, LeadStatus, RecommendationFeedback } from '~/types/lead'
+
+const followUpToLeadStatus: Record<FollowUpStatus, LeadStatus> = {
+  pending: 'new',
+  contacted: 'following',
+  trial: 'following',
+  won: 'won',
+  lost: 'lost',
+}
 
 interface LeadPatchBody {
   status?: LeadStatus
   assignedTo?: string
+  recommendationFeedback?: RecommendationFeedback
+  followUpStatus?: FollowUpStatus
 }
 
 /**
@@ -19,10 +29,14 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readBody<LeadPatchBody>(event)
+  // 跟进状态变更时同步映射到既有 LeadStatus，保持领导大屏跟进覆盖率口径一致
+  const mappedStatus = body.followUpStatus ? followUpToLeadStatus[body.followUpStatus] : undefined
   const next: Lead = {
     ...lead,
-    status: body.status ?? lead.status,
+    status: body.status ?? mappedStatus ?? lead.status,
     assignedTo: body.assignedTo ?? lead.assignedTo,
+    recommendationFeedback: body.recommendationFeedback ?? lead.recommendationFeedback,
+    followUpStatus: body.followUpStatus ?? lead.followUpStatus,
     updatedAt: new Date().toISOString(),
   }
 

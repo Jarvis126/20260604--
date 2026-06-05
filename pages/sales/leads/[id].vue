@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { mockLeads, mockSalesPlans } from '~/data/mock-leads'
+import { mockSalesPlans } from '~/data/mock-leads'
 import { salesFeedbackOptions } from '~/data/prototype-content'
+
+useSeoMeta({ title: '线索详情与销售方案', robots: 'noindex, nofollow' })
 
 const route = useRoute()
 const { getLeadById, submitFeedback } = useLeadStore()
@@ -65,19 +67,51 @@ const customerSummary = computed(() => {
 })
 
 const recommendationView = computed(() => {
-  if (lead.value?.recommendationSnapshot) {
+  const snap = lead.value?.recommendationSnapshot
+  if (snap) {
     return {
-      recommendedPlan: lead.value.recommendationSnapshot.primaryPlan.productName,
-      alternativePlan: lead.value.recommendationSnapshot.alternativePlan?.productName ?? '暂无',
-      notRecommendedPlan: lead.value.recommendationSnapshot.notRecommendedPlan?.productType ?? '暂无',
-      recommendationReason: lead.value.recommendationSnapshot.reasons,
-      riskReminder: lead.value.recommendationSnapshot.riskTips,
-      scripts: lead.value.recommendationSnapshot.salesScript,
+      recommendedBrand: snap.primaryPlan.brandName,
+      recommendedPlan: snap.primaryPlan.productName,
+      alternativeBrand: snap.alternativePlan?.brandName ?? '',
+      alternativePlan: snap.alternativePlan?.productName ?? '暂无',
+      notRecommendedPlan: snap.notRecommendedPlan?.productType ?? '暂无',
+      recommendationReason: snap.reasons,
+      riskReminder: snap.riskTips,
+      scripts: snap.salesScript,
+      brandComparison: snap.brandComparison ?? [],
+      salesRouting: snap.salesRouting ?? null,
+      confirmQuestions: snap.confirmQuestions ?? [],
+      confidence: snap.confidence ?? null,
+      needHumanReview: snap.needHumanReview ?? false,
+      conflictNote: snap.conflictNote ?? '',
     }
   }
 
-  return fallbackSalesPlan.value
+  const fb = fallbackSalesPlan.value
+  return {
+    recommendedBrand: '',
+    recommendedPlan: fb.recommendedPlan,
+    alternativeBrand: '',
+    alternativePlan: fb.alternativePlan,
+    notRecommendedPlan: fb.notRecommendedPlan,
+    recommendationReason: fb.recommendationReason,
+    riskReminder: fb.riskReminder,
+    scripts: fb.scripts,
+    brandComparison: [] as { brand: string, verdict: string, reason: string }[],
+    salesRouting: null as null | { department: string, region?: string, note?: string },
+    confirmQuestions: [] as string[],
+    confidence: null as null | string,
+    needHumanReview: false,
+    conflictNote: '',
+  }
 })
+
+const confidenceLabel: Record<string, string> = { high: '高', medium: '中', low: '低' }
+const verdictTone = (verdict: string): 'success' | 'warning' | 'neutral' => {
+  if (verdict === '首选') return 'success'
+  if (verdict === '不推荐') return 'warning'
+  return 'neutral'
+}
 </script>
 
 <template>
@@ -131,13 +165,28 @@ const recommendationView = computed(() => {
 
     <div class="mt-6 grid gap-6 md:grid-cols-2">
       <UiCard>
-        <CommonSectionHeader eyebrow="Recommendation" title="推荐方案" />
-        <p class="mt-4 font-bold text-[rgb(var(--brand-strong))]">首选：{{ recommendationView.recommendedPlan }}</p>
-        <p class="mt-2 text-sm text-slate-700">备选：{{ recommendationView.alternativePlan }}</p>
+        <div class="flex items-center justify-between gap-2">
+          <CommonSectionHeader class="mb-0!" eyebrow="Recommendation" title="系统推荐" />
+          <UiBadge v-if="recommendationView.confidence" :tone="recommendationView.confidence === 'low' ? 'warning' : 'success'">可信度 {{ confidenceLabel[recommendationView.confidence] }}</UiBadge>
+        </div>
+        <p v-if="recommendationView.needHumanReview" class="mt-3 text-[12px] font-semibold text-amber-700"><i class="ri-information-line" /> 内部验证版：需销售确认后视为最终方案</p>
+        <div class="mt-4 flex flex-wrap items-center gap-1.5 font-bold text-[rgb(var(--brand-strong))]">
+          <span>首选：</span>
+          <CommonBrandLogo v-if="recommendationView.recommendedBrand" :name="recommendationView.recommendedBrand" :size="22" />
+          <span>· {{ recommendationView.recommendedPlan }}</span>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-slate-700">
+          <span>备选：</span>
+          <CommonBrandLogo v-if="recommendationView.alternativeBrand" :name="recommendationView.alternativeBrand" :size="18" />
+          <span>· {{ recommendationView.alternativePlan }}</span>
+        </div>
         <p class="mt-2 text-sm text-slate-700">不推荐：{{ recommendationView.notRecommendedPlan }}</p>
         <ul class="mt-4 space-y-2 text-sm text-slate-700">
           <li v-for="reason in recommendationView.recommendationReason" :key="reason">• {{ reason }}</li>
         </ul>
+        <p v-if="recommendationView.conflictNote" class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-[13px] leading-6 text-amber-800">
+          <i class="ri-error-warning-line" /> {{ recommendationView.conflictNote }}
+        </p>
       </UiCard>
 
       <UiCard>
@@ -150,6 +199,33 @@ const recommendationView = computed(() => {
         <UiButton class="mt-5" variant="outline" @click="copied = true">{{ copied ? '已复制话术' : '复制话术' }}</UiButton>
       </UiCard>
     </div>
+
+    <!-- 销售承接建议：该谁接、需确认什么 -->
+    <UiCard v-if="recommendationView.salesRouting || recommendationView.confirmQuestions.length" data-testid="sales-routing" class="mt-6">
+      <CommonSectionHeader eyebrow="Sales routing" title="销售承接建议" description="这条线索该谁接、跟进前需要向客户确认什么。" />
+      <div class="grid gap-4 md:grid-cols-2">
+        <div v-if="recommendationView.salesRouting" class="surface-inset rounded-lg p-4">
+          <p class="text-eyebrow">建议承接部门</p>
+          <p class="mt-1 font-bold text-slate-900">{{ recommendationView.salesRouting.department }}</p>
+          <p v-if="recommendationView.salesRouting.note" class="mt-2 text-[12px] leading-5 text-slate-500">{{ recommendationView.salesRouting.note }}</p>
+        </div>
+        <div v-if="recommendationView.confirmQuestions.length" class="surface-inset rounded-lg p-4">
+          <p class="text-eyebrow">需向客户确认</p>
+          <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+            <li v-for="q in recommendationView.confirmQuestions" :key="q" class="flex gap-2"><i class="ri-checkbox-circle-line mt-0.5 shrink-0 text-[rgb(var(--brand))]" /><span>{{ q }}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div v-if="recommendationView.brandComparison.length" class="mt-5">
+        <p class="text-eyebrow mb-2">多品牌判断</p>
+        <div class="flex flex-wrap gap-2">
+          <span v-for="b in recommendationView.brandComparison" :key="b.brand" class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[12px]">
+            <UiBadge :tone="verdictTone(b.verdict)">{{ b.verdict }}</UiBadge>
+            <CommonBrandLogo :name="b.brand" :size="18" class="font-semibold text-slate-800" />
+          </span>
+        </div>
+      </div>
+    </UiCard>
 
     <section class="mt-6 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
       <UiCard>

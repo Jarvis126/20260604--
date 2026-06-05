@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { selectionQuestions } from '~/data/selection-questions'
 
+useSeoMeta({
+  title: '智能选型 · 9 题匹配代理品牌与套餐',
+  description: '回答 9 个关于场景、地区、IP 使用方式、规模与接入方式的问题，智能匹配合适的代理品牌与产品类型，并给出风险提醒与下一步建议。',
+})
+
 const route = useRoute()
 const {
   session,
@@ -65,6 +70,19 @@ const selectOption = (value: string) => {
   stepError.value = ''
   setAnswer(currentQuestion.value.id, value)
 }
+
+// 选中选项后支持键盘 Enter 直接进入下一步 / 查看结果
+const handleEnter = (event: KeyboardEvent) => {
+  if (event.key !== 'Enter' || event.isComposing) return
+  const target = event.target as HTMLElement | null
+  const tag = target?.tagName
+  if (tag === 'BUTTON' || tag === 'A' || tag === 'TEXTAREA') return
+  event.preventDefault()
+  next()
+}
+
+onMounted(() => window.addEventListener('keydown', handleEnter))
+onBeforeUnmount(() => window.removeEventListener('keydown', handleEnter))
 </script>
 
 <template>
@@ -72,12 +90,12 @@ const selectOption = (value: string) => {
     <CommonPageHeader
       eyebrow="Selection"
       title="智能选型问卷"
-      description="通过 7 个核心问题识别场景、地区、接入方式和使用规模，输出最小可交付的规则推荐。"
+      description="通过 9 个核心问题识别场景、地区、IP 使用方式、接入方式和使用规模，输出最小可交付的规则推荐。"
     />
 
     <CommonJourneyNav
       current="selection"
-      source="你在本页选择的 7 题问卷答案（保存在浏览器本地）"
+      source="你在本页选择的 9 题问卷答案（保存在浏览器本地）"
       :next="{ label: '推荐方案', to: '/result' }"
     />
 
@@ -117,9 +135,13 @@ const selectOption = (value: string) => {
         <p v-if="stepError" data-testid="selection-step-error" class="mt-4 text-sm font-semibold text-red-600">{{ stepError }}</p>
       </div>
 
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-8 flex flex-wrap items-center gap-3">
         <UiButton variant="outline" :disabled="currentStep === 1" @click="previous">上一步</UiButton>
         <UiButton data-testid="selection-next" @click="next">{{ currentStep === selectionQuestions.length ? '查看推荐结果' : '下一步' }}</UiButton>
+        <span class="inline-flex items-center gap-1.5 text-xs text-slate-400">
+          <kbd class="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-num text-[11px] text-slate-500">Enter</kbd>
+          选中后可直接进入下一步
+        </span>
       </div>
     </UiCard>
 
@@ -133,7 +155,10 @@ const selectOption = (value: string) => {
           class="surface-inset rounded-lg p-3 text-sm"
         >
           <p class="font-bold text-slate-950">{{ question.order }}. {{ question.title }}</p>
-            <p class="mt-1 font-medium text-slate-700">{{ getOptionLabel(question.id, answers[question.id]) }}</p>
+            <p
+              class="mt-1 font-semibold"
+              :class="answers[question.id] ? 'text-[rgb(var(--brand))]' : 'text-slate-400'"
+            >{{ getOptionLabel(question.id, answers[question.id]) }}</p>
           </div>
         </div>
       </UiCard>

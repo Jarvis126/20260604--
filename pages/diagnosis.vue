@@ -5,6 +5,11 @@ import type { ApiSuccessResponse } from '~/types/api'
 import type { DiagnosisIssueType } from '~/types/diagnosis'
 import type { DiagnosisRecord, DiagnosisResolution } from '~/types/diagnosis-record'
 
+useSeoMeta({
+  title: '试用诊断 · 快速定位代理连接问题',
+  description: '按问题类型自助排查代理连接、地区匹配与 API 接入等常见试用障碍，生成可执行的诊断结论，降低试用阶段的流失。',
+})
+
 const { track, sessionId } = useTracking()
 
 const form = reactive({
@@ -115,7 +120,7 @@ const copyReport = async () => {
       :next="{ label: '销售跟进', to: '/sales/leads' }"
     />
 
-    <div class="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+    <div v-reveal class="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
       <UiCard>
         <h2 class="text-xl font-black text-slate-950">填写问题信息</h2>
         <p class="mt-1 text-sm text-slate-600">信息越完整，诊断置信度越高。</p>

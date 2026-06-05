@@ -4,8 +4,12 @@ import {
   diagnosisIssueRanking,
   scenarioPerformance,
 } from '~/data/dashboard-metrics'
+import { sceneRulePacks } from '~/data/recommendation-rules'
+import { knowledgeBaseSummary, knowledgeHealthItems } from '~/data/knowledge-base'
 import type { ApiSuccessResponse } from '~/types/api'
 import type { DiagnosisResponse, FunnelResponse, QualityResponse } from '~/types/dashboard'
+
+useSeoMeta({ title: '数据复盘看板', robots: 'noindex, nofollow' })
 
 const { realLeadStats } = useLeadStore()
 
@@ -68,6 +72,27 @@ const findings = computed(() => {
           ? `已有 ${realLeadStats.value.high} 条高意向真实线索待销售优先联系。`
           : '当前高意向真实线索为 0，销售应聚焦把演示链路跑成首批真实成交。'),
   ]
+})
+
+// 品牌维度：统计各品牌在 3 个场景规则中的「首选 / 备选」覆盖次数。
+const brandCoverage = computed(() => {
+  const map = new Map<string, { primary: number, alternative: number }>()
+  for (const key of ['tiktok', 'crawler', 'domestic-enterprise'] as const) {
+    for (const item of sceneRulePacks[key].brandComparison) {
+      item.brand.split(' / ').forEach((rawBrand) => {
+        const brand = rawBrand.trim()
+        if (!brand || brand === '—') return
+        const entry = map.get(brand) ?? { primary: 0, alternative: 0 }
+        if (item.verdict === '首选') entry.primary += 1
+        else if (item.verdict === '备选') entry.alternative += 1
+        map.set(brand, entry)
+      })
+    }
+  }
+  return [...map.entries()]
+    .map(([brand, v]) => ({ brand, ...v, total: v.primary + v.alternative }))
+    .filter((row) => row.total > 0)
+    .sort((a, b) => b.primary - a.primary || b.total - a.total)
 })
 
 const decision = computed(() => ({
@@ -263,6 +288,52 @@ const decision = computed(() => ({
           </div>
         </div>
       </div>
+    </UiCard>
+
+    <!-- C2. 品牌维度 -->
+    <UiCard class="mt-6">
+      <CommonSectionHeader eyebrow="C · 品牌维度" title="各品牌在场景规则中的覆盖" description="按当前推荐规则统计各品牌被列为首选 / 备选的次数，判断多品牌分工是否清晰。" />
+      <UiTable>
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>首选次数</th>
+            <th>备选次数</th>
+            <th>合计</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in brandCoverage" :key="row.brand">
+            <td><CommonBrandLogo :name="row.brand" :size="24" class="font-semibold text-slate-900" /></td>
+            <td class="font-num">{{ row.primary }}</td>
+            <td class="font-num">{{ row.alternative }}</td>
+            <td class="font-num">{{ row.total }}</td>
+          </tr>
+        </tbody>
+      </UiTable>
+      <p class="mt-3 text-[12px] leading-5 text-slate-500">说明：当前为规则覆盖维度；接入真实线索后可叠加各品牌线索数 / 高意向 / 成交率。</p>
+    </UiCard>
+
+    <!-- C3. 知识库健康度 -->
+    <UiCard class="mt-6">
+      <div class="flex items-center justify-between">
+        <CommonSectionHeader class="mb-0!" eyebrow="C · 知识库健康度" title="产品知识库完整度" />
+        <UiBadge tone="warning">{{ knowledgeBaseSummary.source }}</UiBadge>
+      </div>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div v-for="item in knowledgeHealthItems" :key="item.label" class="surface-inset rounded-lg p-4">
+          <p class="text-eyebrow">{{ item.label }}</p>
+          <p
+            class="font-num mt-1 text-lg"
+            :class="{ 'text-slate-900': item.tone === 'good', 'text-amber-700': item.tone === 'warn', 'text-red-600': item.tone === 'risk' }"
+          >
+            {{ item.value }}
+          </p>
+        </div>
+      </div>
+      <p class="surface-panel-muted mt-4 rounded-lg p-4 text-[13px] font-medium text-[rgb(var(--brand-strong))]">
+        系统不是一次性页面，而是一个可持续完善的业务知识库：价格、并发、试用额度仍有缺失，推荐规则均需销售确认后才视为最终方案。
+      </p>
     </UiCard>
 
     <!-- D. 下一步决策建议 -->

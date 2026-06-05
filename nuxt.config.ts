@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  modules: ['shadcn-nuxt'],
+  modules: ['shadcn-nuxt', 'motion-v/nuxt'],
   shadcn: {
     prefix: 'Ui',
     componentDir: './components/shadcn',
@@ -28,6 +28,8 @@ export default defineNuxtConfig({
     supabaseServiceRoleKey: '',
     public: {
       appName: '多品牌代理业务智能成交系统 MVP',
+      // 用于 canonical / sitemap 的站点基础地址；上线时通过 NUXT_PUBLIC_SITE_URL 覆盖
+      siteUrl: 'https://agentpilot.example.com',
       supabaseUrl: '',
       supabaseAnonKey: '',
     },

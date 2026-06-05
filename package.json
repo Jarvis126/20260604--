@@ -11,7 +11,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "nuxt": "latest",
+    "motion-v": "^2.2.1",
+    "nuxt": "4.4.6",
     "remixicon": "^4.9.1",
     "shadcn-nuxt": "latest",
     "vue": "latest"

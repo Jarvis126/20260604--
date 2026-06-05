@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useSeoMeta({ title: '提交线索', robots: 'noindex, nofollow' })
+
 const {
   session,
   recommendation,
@@ -7,6 +9,10 @@ const {
 } = useSelectionFlow()
 const { addLead } = useLeadStore()
 const { track } = useTracking()
+const { role } = useRole()
+
+// 是否有权限直接查看销售承接详情，否则给内部演示提示（遵循现有门禁）
+const canViewSalesDetail = computed(() => ['sales', 'manager', 'super'].includes(role.value))
 
 const form = reactive({
   name: '',
@@ -95,9 +101,9 @@ const submitLead = async () => {
       :next="{ label: '销售跟进', to: '/sales/leads' }"
     />
 
-    <div class="grid gap-6 xl:grid-cols-[1.1fr_0.58fr]">
+    <div v-reveal class="grid gap-6 xl:grid-cols-[1.1fr_0.58fr]">
     <UiCard>
-      <UiToast v-if="status === 'success'" class="mb-6">已收到你的需求。新线索已保存到服务端，销售可在任意设备的线索列表查看。</UiToast>
+      <UiToast v-if="status === 'success'" class="mb-6">销售已收到你的需求和系统推荐方案，后续联系时无需重复描述场景。新线索已保存到服务端，销售可在任意设备的线索列表查看。</UiToast>
       <UiToast v-else-if="status === 'error' && errors.submit" class="mb-6 bg-red-50 text-red-700">{{ errors.submit }}</UiToast>
       <div class="status-banner mb-6 text-sm text-slate-700">
         推荐方案摘要：{{ recommendationSummary }} / {{ regionSummary }} / {{ leadLevelSummary }}。
@@ -148,15 +154,18 @@ const submitLead = async () => {
           <p class="surface-inset rounded-lg p-3"><strong>目标地区：</strong>{{ regionSummary }}</p>
           <p class="surface-inset rounded-lg p-3"><strong>推荐产品：</strong>{{ recommendationSummary }}</p>
           <p class="surface-inset rounded-lg p-3"><strong>意向等级：</strong>{{ leadLevelSummary }}</p>
+          <p class="surface-inset rounded-lg p-3"><strong>需求备注：</strong>{{ form.note.trim() || '未填写' }}</p>
         </div>
       </UiCard>
 
       <UiCard v-if="status === 'success'" class="surface-brand-soft !border-[rgb(var(--brand-soft-border))]">
         <p class="text-eyebrow !text-[rgb(var(--brand))]">Next step</p>
         <p class="mt-4 text-2xl font-bold text-slate-900">销售承接已生成</p>
+        <p class="mt-2 text-sm leading-6 text-slate-600">销售已拿到你的场景、地区、推荐产品与意向等级，联系时无需重复描述需求。</p>
         <div class="mt-5 flex flex-col gap-3">
-          <NuxtLink :to="`/sales/leads/${submittedLeadId}`" class="micro-transition inline-flex h-11 items-center justify-center rounded-md bg-[rgb(var(--brand))] font-semibold text-white hover:bg-[rgb(var(--brand-hover))]">查看销售详情</NuxtLink>
+          <NuxtLink :to="canViewSalesDetail ? `/sales/leads/${submittedLeadId}` : '/sales/leads'" class="micro-transition inline-flex h-11 items-center justify-center rounded-md bg-[rgb(var(--brand))] font-semibold text-white hover:bg-[rgb(var(--brand-hover))]">查看销售承接详情</NuxtLink>
           <NuxtLink to="/diagnosis" class="micro-transition inline-flex h-11 items-center justify-center rounded-md border border-[rgb(var(--brand-soft-border))] bg-white font-semibold text-[rgb(var(--brand-strong))] hover:border-[rgb(var(--brand))]">进入试用诊断</NuxtLink>
+          <p v-if="!canViewSalesDetail" class="text-[12px] leading-5 text-slate-500">销售承接详情需销售 / 内部权限，可使用右下角「全局演示」视角查看完整跟进流程。</p>
         </div>
       </UiCard>
     </aside>
